@@ -22,6 +22,18 @@ npm run start
 
 Abra http://localhost:3000 para usar a página web.
 
+## Frontend
+
+Página em HTML, CSS e JavaScript puros (pasta `public/`), servida pelo próprio NestJS. Ela não calcula nada: envia peso e altura para a API e mostra a resposta.
+
+- Medidor visual com a posição do IMC nas faixas e destaque da linha correspondente na tabela
+- Cores por classificação e mensagem explicando o resultado
+- Aceita vírgula ou ponto como separador decimal (`1,75` ou `1.75`)
+- Validação por campo, ao sair do campo e ao enviar; os erros de validação da API aparecem no campo certo
+- Estado de carregamento no botão, tempo limite da requisição e mensagens de falha de conexão
+- Acessibilidade: labels, `aria-invalid`, `aria-live`, foco visível e respeito a `prefers-reduced-motion`
+- Tema claro e escuro automáticos (`prefers-color-scheme`) e layout responsivo
+
 ## API
 
 `POST /api/imc`

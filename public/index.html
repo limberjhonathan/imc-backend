@@ -3,37 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calcule seu Índice de Massa Corporal (IMC) e veja sua classificação.">
+  <meta name="color-scheme" content="light dark">
   <title>Calculadora de IMC</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main class="card">
-    <h1>Calculadora de IMC</h1>
-    <p class="subtitle">O cálculo é feito pela API no backend.</p>
+  <main class="layout">
+    <header class="header">
+      <h1>Calculadora de IMC</h1>
+      <p class="header__subtitle">Informe seu peso e altura para saber seu Índice de Massa Corporal.</p>
+    </header>
 
-    <form id="imc-form" novalidate>
-      <label for="peso">Peso (kg)</label>
-      <input id="peso" name="peso" type="number" inputmode="decimal" step="0.1" min="1" placeholder="Ex.: 70" required>
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title" class="visually-hidden">Seus dados</h2>
 
-      <label for="altura">Altura (m)</label>
-      <input id="altura" name="altura" type="number" inputmode="decimal" step="0.01" min="0.5" max="3" placeholder="Ex.: 1.75" required>
+      <form id="imc-form" class="form" novalidate>
+        <div class="field" data-field="peso">
+          <label class="field__label" for="peso">Peso</label>
+          <div class="field__control">
+            <input
+              id="peso"
+              name="peso"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="70,5"
+              aria-describedby="peso-hint peso-error"
+              required
+            >
+            <span class="field__suffix" aria-hidden="true">kg</span>
+          </div>
+          <p id="peso-hint" class="field__hint">Em quilogramas</p>
+          <p id="peso-error" class="field__error" role="alert"></p>
+        </div>
 
-      <button type="submit" id="submit">Calcular</button>
-    </form>
+        <div class="field" data-field="altura">
+          <label class="field__label" for="altura">Altura</label>
+          <div class="field__control">
+            <input
+              id="altura"
+              name="altura"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="1,75"
+              aria-describedby="altura-hint altura-error"
+              required
+            >
+            <span class="field__suffix" aria-hidden="true">m</span>
+          </div>
+          <p id="altura-hint" class="field__hint">Em metros, por exemplo 1,75</p>
+          <p id="altura-error" class="field__error" role="alert"></p>
+        </div>
 
-    <section id="resultado" aria-live="polite" hidden></section>
+        <button type="submit" class="button" id="submit">
+          <span class="button__spinner" aria-hidden="true"></span>
+          <span class="button__label">Calcular IMC</span>
+        </button>
 
-    <table>
-      <caption>Tabela de referência</caption>
-      <tbody>
-        <tr data-classificacao="Magreza"><td>Menor que 18,5</td><td>Magreza</td></tr>
-        <tr data-classificacao="Normal"><td>18,5 a 24,9</td><td>Normal</td></tr>
-        <tr data-classificacao="Sobrepeso"><td>24,9 a 30</td><td>Sobrepeso</td></tr>
-        <tr data-classificacao="Obesidade"><td>Maior que 30</td><td>Obesidade</td></tr>
-      </tbody>
-    </table>
+        <p id="form-error" class="alert" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="resultado" class="card result" aria-live="polite" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" class="result__title">Seu resultado</h2>
+
+      <div class="result__summary">
+        <p class="result__value">
+          <span id="result-imc">--</span>
+          <span class="result__unit">kg/m²</span>
+        </p>
+        <p id="result-badge" class="badge">--</p>
+      </div>
+
+      <p id="result-message" class="result__message"></p>
+
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge__track">
+          <span class="gauge__segment gauge__segment--magreza"></span>
+          <span class="gauge__segment gauge__segment--normal"></span>
+          <span class="gauge__segment gauge__segment--sobrepeso"></span>
+          <span class="gauge__segment gauge__segment--obesidade"></span>
+        </div>
+        <span id="gauge-marker" class="gauge__marker"></span>
+        <div class="gauge__ticks">
+          <span style="--pos: 28.33%">18,5</span>
+          <span style="--pos: 49.67%">24,9</span>
+          <span style="--pos: 66.67%">30</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ref-title">
+      <h2 id="ref-title" class="card__title">Tabela de referência</h2>
+      <table class="reference">
+        <thead>
+          <tr><th scope="col">IMC (kg/m²)</th><th scope="col">Classificação</th></tr>
+        </thead>
+        <tbody>
+          <tr data-classificacao="Magreza"><td>Menor que 18,5</td><td><span class="dot dot--magreza"></span>Magreza</td></tr>
+          <tr data-classificacao="Normal"><td>18,5 a 24,9</td><td><span class="dot dot--normal"></span>Normal</td></tr>
+          <tr data-classificacao="Sobrepeso"><td>24,9 a 30</td><td><span class="dot dot--sobrepeso"></span>Sobrepeso</td></tr>
+          <tr data-classificacao="Obesidade"><td>Maior que 30</td><td><span class="dot dot--obesidade"></span>Obesidade</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      O IMC é um indicador de triagem e não substitui a avaliação de um profissional de saúde.
+    </footer>
   </main>
 
-  <script src="/app.js"></script>
+  <script src="/app.js" defer></script>
 </body>
 </html>
