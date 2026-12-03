@@ -2,6 +2,11 @@
 
 Projeto web com uma API em **NestJS** que calcula o IMC no backend.
 
+## Integrantes
+
+- Limber Jhonathan Mamani Zarate
+- Vinicius Franco dos Santos Moreira
+
 ```
 IMC = Peso / Altura²
 ```
